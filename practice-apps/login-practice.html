@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로그인 테스트 연습</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: #16253b; background: #eef3fa; font: 1rem/1.55 system-ui, sans-serif; }
+    header { display: flex; flex-wrap: wrap; gap: .65rem 1rem; justify-content: space-between; align-items: center; padding: .85rem 1.25rem; background: #142947; color: white; }
+    #account { display: flex; align-items: center; gap: .75rem; }
+    main { width: min(100% - 2rem, 28rem); margin: clamp(1.5rem, 8vw, 5rem) auto; padding: clamp(1rem, 5vw, 2rem); background: white; border-radius: 1rem; box-shadow: 0 8px 32px #14294712; }
+    h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+    form { display: grid; gap: .7rem; }
+    label { display: grid; gap: .3rem; font-weight: 600; }
+    input, button { font: inherit; border-radius: .5rem; padding: .6rem .75rem; min-height: 2.75rem; }
+    input { width: 100%; border: 1px solid #738296; }
+    button { background: #2053a4; border: 0; color: white; font-weight: 700; cursor: pointer; }
+    header button { background: white; color: #142947; }
+    :focus-visible { outline: 2px solid #316dd1; outline-offset: 3px; }
+    .delay { display: flex; align-items: center; gap: .5rem; }
+    .delay input { width: 1.2rem; min-height: 1.2rem; margin: 0; }
+    #progress { margin: 0; }
+    #error { color: #a22222; margin: 0; }
+    #error:empty { display: none; }
+    .credentials { background: #eef3fa; padding: .7rem .85rem; border-radius: .5rem; }
+    code { font-size: 1rem; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>연습용 쇼핑몰</strong>
+    <div id="account" hidden><span id="account-id"></span><button id="logout" type="button">로그아웃</button></div>
+  </header>
+  <main>
+    <section id="login">
+      <h1>로그인</h1>
+      <p class="credentials">연습 계정<br>아이디 <code>qa_demo</code><br>비밀번호 <code>demo1234</code></p>
+      <form id="login-form">
+        <label>아이디 <input id="user-id" required autocapitalize="none" spellcheck="false" autocomplete="off"></label>
+        <label>비밀번호 <input id="password" type="password" required autocomplete="off"></label>
+        <label class="delay"><input id="response-delay" type="checkbox"> 응답 5초 지연</label>
+        <button id="submit-login" type="submit">로그인</button>
+        <p id="progress" role="status"></p>
+        <p id="error" role="alert"></p>
+      </form>
+    </section>
+    <section id="home" hidden>
+      <h1 tabindex="-1" id="home-heading">쇼핑몰 홈</h1>
+      <p>로그인되었습니다.</p>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector('#login-form');
+    const userId = document.querySelector('#user-id');
+    const password = document.querySelector('#password');
+    const error = document.querySelector('#error');
+    const account = document.querySelector('#account');
+    const accountId = document.querySelector('#account-id');
+    const login = document.querySelector('#login');
+    const home = document.querySelector('#home');
+    const delay = document.querySelector('#response-delay');
+    const submitButton = document.querySelector('#submit-login');
+    const progress = document.querySelector('#progress');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submitButton.disabled) return;
+
+      const submittedId = userId.value;
+      const credentialsMatch = submittedId === 'qa_demo' && password.value === 'demo1234';
+      error.textContent = '';
+
+      if (delay.checked) {
+        submitButton.disabled = true;
+        progress.textContent = '로그인 중입니다';
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        progress.textContent = '';
+        submitButton.disabled = false;
+      }
+
+      if (!credentialsMatch) {
+        error.textContent = '아이디 또는 비밀번호를 확인해 주세요.';
+        password.value = '';
+        password.focus();
+        return;
+      }
+
+      accountId.textContent = submittedId;
+      form.reset();
+      account.hidden = false;
+      home.hidden = false;
+      login.hidden = true;
+      document.querySelector('#home-heading').focus();
+    });
+
+    document.querySelector('#logout').addEventListener('click', () => {
+      account.hidden = true;
+      home.hidden = true;
+      login.hidden = false;
+      accountId.textContent = '';
+      userId.focus();
+    });
+  </script>
+</body>
+</html>
