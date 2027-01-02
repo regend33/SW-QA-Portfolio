@@ -34,7 +34,7 @@
 | [비밀번호 유효성 테스트 케이스](test-design/signup/password-test-cases.md) | 12개 설계 및 구체적 테스트 데이터 (미실행) |
 | [테스트 설계 근거](test-design/signup/design-rationale.md) | 동등 분할, 경곗값 분석, 결정 테이블, 요구사항 추적성 |
 
-## 리눅스 기반 QA 실습 (환경 구축 중)
+## 리눅스 기반 QA 실습 (실습 진행 중)
 
 - [리눅스 기반 QA 실습](linux-qa/README.md) — VirtualBox와 Ubuntu Server를 이용한 시험 환경 구축, 서버·클라이언트 통신, 시스템 로그 분석 및 장애 복구 테스트 학습입니다. 실습 진행 상황을 별도로 기록하며, 기존 테스트 실행 통계에는 포함하지 않습니다.
 
